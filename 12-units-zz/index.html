@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>長度單位｜互動網頁設計課程</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <strong>長度單位</strong>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="page-menu" aria-label="打開選單">☰</button>
+    <nav aria-label="本頁章節">
+      <ul id="page-menu">
+        <li><a href="#learn">重點</a></li>
+        <li><a href="#try">動手調</a></li>
+        <li><a href="#real">用在哪</a></li>
+        <li><a href="#quiz">問答</a></li>
+        <li><a href="#record">製作紀錄</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 第一段：講清楚主題 -->
+  <section class="hero" id="learn">
+    <div class="wrap">
+      <nav class="crumb" aria-label="目前位置"><span>互動網頁設計課程</span><span aria-hidden="true">›</span><span>第 12 題</span><span aria-hidden="true">›</span><em aria-current="page">長度單位</em></nav>
+      <h1><span>長度單位：</span><span>px、%、rem、vw</span><span>各跟著誰變？</span></h1>
+      <p class="one-line">長度單位寫在數字後面，用來設定網頁上文字和方塊的大小；有的固定不變，有的會跟著字級或視窗一起變。</p>
+
+      <div class="points">
+        <article class="point">
+          <h3>1. <span class="tag">px</span>固定不變</h3>
+          <p>px 是「像素」（pixel），網頁上最常用的固定長度。寫 <code>200px</code> 就是 200 像素寬。字級調大、視窗拉窄，它都不跟著變。</p>
+        </article>
+        <article class="point">
+          <h3>2. <span class="tag">rem</span>跟著根元素的字級</h3>
+          <p>rem 是「用根元素字級當一格」的單位。根元素就是網頁最外層的 <code>&lt;html&gt;</code>，字級就是文字大小。1rem 等於根元素的字級。根元素字級是 20px 時，<code>8rem</code> 就是 8 × 20 = 160px。</p>
+        </article>
+        <article class="point">
+          <h3>3. <span class="tag">%</span>和<span class="tag">vw</span>各跟著誰</h3>
+          <p>寫在寬度上的 %（百分比）跟著外層容器（父元素）的寬度；vw（viewport width，視窗寬度）跟著瀏覽器視窗的寬度，1vw 是視窗寬的 1%。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="words-section">
+    <div class="wrap words">
+      <h2>先認識這幾個名詞</h2>
+      <dl>
+        <dt>CSS</dt><dd>設定網頁外觀（顏色、大小、位置）的語言。下面的程式碼都是 CSS。</dd>
+        <dt>長度單位</dt><dd>寫在數字後面，說這個數字要用什麼來量，例如 <code>200px</code> 的 px。</dd>
+        <dt>px（pixel，像素）</dt><dd>固定的長度單位，網頁上最常用的「一格」。</dd>
+        <dt>字級（font-size）</dt><dd>文字的大小。瀏覽器常見的預設是 16px。</dd>
+        <dt>根元素</dt><dd>整個網頁最外層的 <code>&lt;html&gt;</code> 標籤，所有東西都包在它裡面。</dd>
+        <dt>rem（root em）</dt><dd>用根元素的字級當「一格」的單位。</dd>
+        <dt>父元素（外層容器）</dt><dd>直接把某個元素包在裡面的那一層。</dd>
+        <dt>%（百分比）</dt><dd>用「別的東西的大小」來算。用在寬度上時，算的是父元素的寬度。</dd>
+        <dt>視窗（viewport）</dt><dd>瀏覽器裡真正顯示網頁的那一塊區域，不含網址列。</dd>
+        <dt>vw（viewport width）</dt><dd>用視窗寬度來算的單位，1vw 等於視窗寬度的 1%。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 第二段：範例 -->
+  <section id="try">
+    <div class="wrap">
+      <h2>動手調，看哪些會跟著變</h2>
+      <p class="lead">每個示範裡的白色框是一個「小視窗」，就像一個縮小的瀏覽器。拉拉桿或按 − ＋ 改它的寬度和字級，方塊和下面的程式碼會一起變。方塊上的數字是瀏覽器量出來的真實寬度。</p>
+
+      <!-- 示範一：px -->
+      <article class="demo" id="demo-px" data-demo="px">
+        <h3>示範一　px 固定不變</h3>
+        <p class="goal">兩條都拉拉看：深藍方塊寫的是 <code>width: 150px</code>。</p>
+        <div class="lab">
+          <div class="controls">
+            <div class="control" data-key="viewport" data-min="200" data-max="600" data-step="20">
+              <label for="px-viewport">小視窗寬度：<span class="now"></span></label>
+              <div class="row"><button type="button" class="step" data-dir="-1" aria-label="小視窗變窄">−</button><input type="range" id="px-viewport"><button type="button" class="step" data-dir="1" aria-label="小視窗變寬">＋</button></div>
+            </div>
+            <div class="control" data-key="root" data-min="16" data-max="32" data-step="2">
+              <label for="px-root">根元素字級：<span class="now"></span></label>
+              <div class="row"><button type="button" class="step" data-dir="-1" aria-label="字級變小">−</button><input type="range" id="px-root"><button type="button" class="step" data-dir="1" aria-label="字級變大">＋</button></div>
+            </div>
+            <button type="button" class="reset">恢復原本的值</button>
+          </div>
+          <div class="stage-wrap">
+            <p class="stage-label">小視窗：</p>
+            <div class="stage"><iframe title="示範一的小視窗"></iframe></div>
+            <p class="say" aria-live="polite"></p>
+<pre><code><span class="note">/* 小視窗寬度：<span class="val" data-code="viewport">320</span>px */</span>
+html {
+  font-size: <span class="val" data-code="root">16</span>px;
+}
+.text { font-size: 1rem; }
+.box-px { width: 150px; }</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 示範二：rem -->
+      <article class="demo" id="demo-rem" data-demo="rem">
+        <h3>示範二　rem 跟著根元素的字級</h3>
+        <p class="goal">拉字級：橘色方塊寫的是 <code>width: 8rem</code>，深藍方塊還是 <code>150px</code>。</p>
+        <div class="lab">
+          <div class="controls">
+            <div class="control" data-key="root" data-min="16" data-max="32" data-step="2">
+              <label for="rem-root">根元素字級：<span class="now"></span></label>
+              <div class="row"><button type="button" class="step" data-dir="-1" aria-label="字級變小">−</button><input type="range" id="rem-root"><button type="button" class="step" data-dir="1" aria-label="字級變大">＋</button></div>
+            </div>
+            <button type="button" class="reset">恢復原本的值</button>
+          </div>
+          <div class="stage-wrap">
+            <p class="stage-label">小視窗：</p>
+            <div class="stage"><iframe title="示範二的小視窗"></iframe></div>
+            <p class="say" aria-live="polite"></p>
+<pre><code>html {
+  font-size: <span class="val" data-code="root">16</span>px;
+}
+.box-rem { width: 8rem; }
+.box-px  { width: 150px; }</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 示範三：% 和 vw -->
+      <article class="demo" id="demo-pv" data-demo="pv">
+        <h3>示範三　% 和 vw 各跟著誰</h3>
+        <p class="goal">虛線框是外層容器。綠色方塊寫 <code>width: 50%</code>，紫色方塊寫 <code>width: 50vw</code>。兩條分開拉，看誰動了。</p>
+        <div class="lab">
+          <div class="controls">
+            <div class="control" data-key="viewport" data-min="200" data-max="600" data-step="20">
+              <label for="pv-viewport">小視窗寬度：<span class="now"></span></label>
+              <div class="row"><button type="button" class="step" data-dir="-1" aria-label="小視窗變窄">−</button><input type="range" id="pv-viewport"><button type="button" class="step" data-dir="1" aria-label="小視窗變寬">＋</button></div>
+            </div>
+            <div class="control" data-key="parent" data-min="120" data-max="560" data-step="20">
+              <label for="pv-parent">外層容器寬度：<span class="now"></span></label>
+              <div class="row"><button type="button" class="step" data-dir="-1" aria-label="外層容器變窄">−</button><input type="range" id="pv-parent"><button type="button" class="step" data-dir="1" aria-label="外層容器變寬">＋</button></div>
+            </div>
+            <button type="button" class="reset">恢復原本的值</button>
+          </div>
+          <div class="stage-wrap">
+            <p class="stage-label">小視窗：</p>
+            <div class="stage tall"><iframe title="示範三的小視窗"></iframe></div>
+            <p class="say" aria-live="polite"></p>
+<pre><code><span class="note">/* 小視窗寬度：<span class="val" data-code="viewport">320</span>px */</span>
+.parent {
+  width: <span class="val" data-code="parent">200</span>px;
+}
+.box-percent { width: 50%; }
+.box-vw      { width: 50vw; }</code></pre>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="real" id="real">
+    <div class="wrap">
+      <h2>真實網頁哪裡會用到</h2>
+      <p class="lead">下面兩個例子就放在這個網頁上。把整個瀏覽器拉寬拉窄，或在瀏覽器設定裡把字級調大，就看得到它們怎麼變。</p>
+      <div class="cases">
+        <article class="case">
+          <h3>導覽列：文字和間距用 rem</h3>
+          <p class="why">使用者把瀏覽器字級調大時，按鈕的間距跟著字一起變大，不會擠在一起。底線用 1px，永遠細細一條。</p>
+          <div class="mini">
+            <div class="mini-nav"><b>巷口咖啡</b><div class="nav-menu"><span>菜單</span><span>位置</span><span>訂位</span></div></div>
+          </div>
+<pre><code>.nav { border-bottom: 1px solid; }
+.nav a {
+  font-size: 1rem;
+  padding: 0.25rem 0.75rem;
+}</code></pre>
+        </article>
+        <article class="case">
+          <h3>商品卡片：寬度用 %，大標題用 vw</h3>
+          <p class="why">每張卡片寬 48%，不管外框多寬都剛好放兩張。「冬季特價」用 5vw，視窗越寬字越大。</p>
+          <div class="mini">
+            <p class="sale">冬季特價</p>
+            <div class="cards">
+              <div class="card"><div class="pic"></div>毛線帽</div>
+              <div class="card"><div class="pic"></div>圍巾</div>
+            </div>
+          </div>
+<pre><code>.sale { font-size: 5vw; }
+.card { width: 48%; }</code></pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三段：問答 -->
+  <section id="quiz">
+    <div class="wrap">
+      <h2>問答，三題</h2>
+      <p class="lead">答錯可以再選一次。</p>
+      <div id="quiz-list"></div>
+    </div>
+  </section>
+
+  <!-- 製作紀錄：內容由作者自己寫 -->
+  <section id="record">
+    <div class="wrap">
+      <h2>製作紀錄</h2>
+      <h3>AI 對話</h3>
+      <div class="record-box">
+        <p>分享連結：</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="AI 對話表格，可以左右捲動">
+          <table class="record-table">
+            <thead><tr><th scope="col">我問了什麼</th><th scope="col">AI 回了什麼</th><th scope="col">我怎麼判斷，後來怎麼做</th></tr></thead>
+            <tbody>
+              <tr><td>px、%、rem、vw 這四種長度單位有什麼差別？我要怎麼讓初學者看懂？</td><td>AI 建議分別介紹每個單位的定義，再搭配實際 CSS 範例。</td><td>我覺得只有文字解釋不夠直觀，所以決定增加四種單位的互動示範，讓使用者可以實際調整數值觀察變化。</td></tr>
+              <tr><td>為什麼我調整瀏覽器寬度時，有些方塊會跟著變大，有些卻不會？</td><td>AI 說明 px 是固定長度，vw 會依照視窗寬度改變，而 % 會依照父元素的尺寸計算。</td><td>我實際測試後發現三者變化不同，因此設計小視窗、拉桿和即時數值，讓使用者可以比較差異。</td></tr>
+              <tr><td>要怎麼讓使用者調整數值時，網頁裡的方塊和 CSS 程式碼也一起改變？</td><td>AI 建議使用 JavaScript 監聽拉桿數值，再更新 iframe 裡的 CSS 和程式碼顯示。</td><td>我希望使用者不只看到方塊變化，也能知道背後的程式碼，所以加入即時數值顯示、CSS 範例和恢復原本的值按鈕。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <h3>查證</h3>
+      <div class="record-box">
+        <div class="scroll" tabindex="0" role="region" aria-label="查證表格，可以左右捲動">
+          <table class="record-table">
+            <thead><tr><th scope="col">AI 寫的/需要確認的內容</th><th scope="col">我查到的資料（連結＋原文）</th><th scope="col">我怎麼改</th></tr></thead>
+            <tbody>
+              <tr><td>px 是完全固定的實體螢幕像素。</td><td>MDN：CSS length 原文： “One pixel.”</td><td>補充說明 px 是 CSS 像素，不一定等於螢幕上的一個實體像素。</td></tr>
+              <tr><td>rem 是跟著父元素的字級變化。</td><td>MDN：CSS length 原文： “Represents the font-size of the root element (typically &lt;html&gt;).”</td><td>改成 rem 依照根元素 html 的字級計算，而不是直接跟著父元素字級。</td></tr>
+              <tr><td>% 和 vw 都是依照瀏覽器視窗寬度變化。</td><td>MDN：CSS values and units 原文： “If you use a percentage for a width value, it will be a percentage of the width of the parent.”</td><td>修正為寬度上的 % 依照父元素寬度計算，vw 則依照視窗寬度計算。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <h3>試用回饋</h3>
+      <div class="record-box"></div>
+      <h3>心得</h3>
+      <div class="record-box"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>參考資料</h2>
+    <p>MDN 是 Mozilla 維護的網頁技術文件，下面三份是英文版。</p>
+    <ul>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types" target="_blank" rel="noopener">MDN：CSS numeric data types（英文）</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" target="_blank" rel="noopener">MDN：&lt;length&gt;，px、rem、vw 的定義（英文）</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage" target="_blank" rel="noopener">MDN：&lt;percentage&gt;，% 的定義（英文）</a></li>
+    </ul>
+    <p>字體：使用電腦內建的字體，沒有下載字型。圖片：本頁沒有使用圖片。</p>
+    <p>互動網頁設計課程　第 12 題　長度單位　鄭伊均</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
