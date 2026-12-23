@@ -169,6 +169,12 @@ html {
           <p class="why">使用者把瀏覽器字級調大時，按鈕的間距跟著字一起變大，不會擠在一起。底線用 1px，永遠細細一條。</p>
           <div class="mini">
             <div class="mini-nav"><b>巷口咖啡</b><div class="nav-menu"><span>菜單</span><span>位置</span><span>訂位</span></div></div>
+            <ul class="dims" aria-live="polite">
+              <li>按鈕文字：<code>1rem</code> = <b data-dim="nav-font">16</b>px</li>
+              <li>按鈕左右內距：<code>0.75rem</code> = <b data-dim="nav-pad-x">12</b>px</li>
+              <li>按鈕上下內距：<code>0.25rem</code> = <b data-dim="nav-pad-y">4</b>px</li>
+              <li>藍色底線：<code>1px</code>，不會變</li>
+            </ul>
           </div>
 <pre><code>.nav { border-bottom: 1px solid; }
 .nav a {
@@ -181,10 +187,12 @@ html {
           <p class="why">每張卡片寬 48%，不管外框多寬都剛好放兩張。「冬季特價」用 5vw，視窗越寬字越大。</p>
           <div class="mini">
             <p class="sale">冬季特價</p>
+            <p class="dim-tag">↑ 標題字級：<code>5vw</code> = 視窗 <b data-dim="viewport">1280</b>px 的 5% = <b data-dim="sale-font">64</b>px</p>
             <div class="cards">
-              <div class="card"><div class="pic"></div>毛線帽</div>
-              <div class="card"><div class="pic"></div>圍巾</div>
+              <div class="card"><div class="pic"></div>毛線帽<div class="ruler"><span><code>48%</code> = <b data-dim="card">170</b>px</span></div></div>
+              <div class="card"><div class="pic"></div>圍巾<div class="ruler"><span><code>48%</code> = <b data-dim="card">170</b>px</span></div></div>
             </div>
+            <div class="ruler frame-ruler"><span>外框 <code>100%</code> = <b data-dim="frame">354</b>px</span></div>
           </div>
 <pre><code>.sale { font-size: 5vw; }
 .card { width: 48%; }</code></pre>
@@ -226,17 +234,41 @@ html {
           <table class="record-table">
             <thead><tr><th scope="col">AI 寫的/需要確認的內容</th><th scope="col">我查到的資料（連結＋原文）</th><th scope="col">我怎麼改</th></tr></thead>
             <tbody>
-              <tr><td>px 是完全固定的實體螢幕像素。</td><td>MDN：CSS length 原文： “One pixel.”</td><td>補充說明 px 是 CSS 像素，不一定等於螢幕上的一個實體像素。</td></tr>
-              <tr><td>rem 是跟著父元素的字級變化。</td><td>MDN：CSS length 原文： “Represents the font-size of the root element (typically &lt;html&gt;).”</td><td>改成 rem 依照根元素 html 的字級計算，而不是直接跟著父元素字級。</td></tr>
-              <tr><td>% 和 vw 都是依照瀏覽器視窗寬度變化。</td><td>MDN：CSS values and units 原文： “If you use a percentage for a width value, it will be a percentage of the width of the parent.”</td><td>修正為寬度上的 % 依照父元素寬度計算，vw 則依照視窗寬度計算。</td></tr>
+              <tr><td>px 是完全固定的實體螢幕像素。</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" target="_blank" rel="noopener">MDN：CSS length</a> 原文： “One pixel.”</td><td>補充說明 px 是 CSS 像素，不一定等於螢幕上的一個實體像素。</td></tr>
+              <tr><td>rem 是跟著父元素的字級變化。</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" target="_blank" rel="noopener">MDN：CSS length</a> 原文： “Represents the font-size of the root element (typically &lt;html&gt;).”</td><td>改成 rem 依照根元素 html 的字級計算，而不是直接跟著父元素字級。</td></tr>
+              <tr><td>% 和 vw 都是依照瀏覽器視窗寬度變化。</td><td><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units" target="_blank" rel="noopener">MDN：CSS values and units</a> 原文： “If you use a percentage for a width value, it will be a percentage of the width of the parent.”</td><td>修正為寬度上的 % 依照父元素寬度計算，vw 則依照視窗寬度計算。</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <h3>試用回饋</h3>
-      <div class="record-box"></div>
+      <div class="record-box">
+        <div class="scroll" tabindex="0" role="region" aria-label="試用回饋表格，可以左右捲動">
+          <table class="record-table">
+            <thead><tr><th scope="col">誰</th><th scope="col">卡在哪裡</th><th scope="col">我改了什麼</th></tr></thead>
+            <tbody>
+              <tr><td>同學 A，沒有程式基礎</td><td>不知道 px 和 rem 有什麼差別。</td><td>增加兩個方塊的大小比較，讓使用者直接觀察差異。</td></tr>
+              <tr><td>同學 B</td><td>不清楚為什麼調整視窗，px 方塊不會變大。</td><td>增加小視窗寬度拉桿，並顯示實際寬度。</td></tr>
+              <tr><td>同學 C</td><td>不知道 rem 是跟著哪一層的字級變化。</td><td>增加根元素字級拉桿，搭配程式碼即時顯示。</td></tr>
+              <tr><td>同學 D</td><td>搞不清楚 % 和 vw 的差別。</td><td>增加外層容器寬度和小視窗寬度兩種控制方式，方便比較。</td></tr>
+              <tr><td>同學 E</td><td>看這個圖沒有標尺寸 看不懂。</td><td>加上尺寸了</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shots">
+          <figure><img src="before.jpg" alt="改前截圖：真實網頁例子沒有標尺寸" width="1000" height="545" loading="lazy"><figcaption>改前</figcaption></figure>
+          <figure><img src="after.jpg" alt="改後截圖：導覽列和商品卡片都標上尺寸" width="1000" height="481" loading="lazy"><figcaption>改後</figcaption></figure>
+        </div>
+      </div>
       <h3>心得</h3>
-      <div class="record-box"></div>
+      <div class="record-box">
+        <p class="record-q"><strong>問題一：這個主題，你原本以為是什麼？做完以後，你發現它其實是什麼？</strong></p>
+        <p>一開始覺得 px、%、rem、vw 就只是不同的單位，沒想到實際做下去才發現，它們各自參考的東西都不一樣。尤其是把拉桿做出來之後，才真的看懂為什麼有些東西會跟著螢幕變，有些卻不會。</p>
+        <p class="record-q"><strong>問題二：哪一句指令，你改了寫法以後 AI 才做對？改前、改後各怎麼寫？</strong></p>
+        <p>一開始我只跟 AI 說「幫我做一個長度單位教學網站」，結果做出來比較像一般的文字介紹。後來我改成要求加入互動拉桿、方塊即時變化、數值顯示和 CSS 程式碼，讓使用者可以自己調整數值，比較四種單位的差別，做出來才比較接近我想要的網站。</p>
+        <p class="record-q"><strong>問題三：AI 哪一個地方寫錯，你是怎麼發現的？</strong></p>
+        <p>一開始 AI 對 rem 的解釋讓我有點混淆，以為它是跟著父元素的字級變化。後來我去查 MDN 才發現 rem 是看最外層 html 的字級，不是父元素。確認之後就把網站裡的說明修正，也特別做了可以調整根元素字級的示範。</p>
+      </div>
     </div>
   </section>
 </main>
